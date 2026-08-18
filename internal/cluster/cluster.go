@@ -126,7 +126,7 @@ func (c *Cluster) DrainAllEvents() map[uint64][]string {
 
 func (c *Cluster) route(msgs []node.Message) {
 	for _, m := range msgs {
-		c.queues[m.From] = append(c.queues[m.From], m)
+		c.queues[m.To] = append(c.queues[m.To], m)
 	}
 }
 

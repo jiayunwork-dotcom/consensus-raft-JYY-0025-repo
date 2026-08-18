@@ -284,6 +284,7 @@ func (n *Node) Tick() []Message {
 }
 
 func (n *Node) startElection() []Message {
+	n.currentTerm++
 	n.state = StateCandidate
 	n.votedFor = n.id
 	n.votesGranted = map[uint64]bool{n.id: true}
@@ -296,7 +297,6 @@ func (n *Node) startElection() []Message {
 	for _, p := range n.peers {
 		out = append(out, NewRequestVote(n.id, p, n.currentTerm, lastIdx, lastTerm))
 	}
-	n.currentTerm++
 	return out
 }
 
